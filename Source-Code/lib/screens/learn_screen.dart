@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
 import 'category_detail_screen.dart';
 import 'glossary_screen.dart';
+import 'landslide_types_screen.dart';
 import 'warning_signs_screen.dart';
 
 class LearnScreen extends StatelessWidget {
@@ -104,6 +105,19 @@ class LearnScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const WarningSignsScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'Types of Landslides',
+                subtitle: 'Explore falls, topples, slides, spreads, and flows.',
+                icon: Icons.landscape_rounded,
+                accentColor: SafetyColors.riskHigh,
+                badgeText: 'VISUAL',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const LandslideTypesScreen(),
                   ),
                 ),
               ),

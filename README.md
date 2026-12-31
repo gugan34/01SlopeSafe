@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 10 — Warning Signs)  
+> **Latest Release:** `v1.0.0` (Prompt 11 — Types of Landslides)  
 > **Status:** In Progress
 
 ---
@@ -82,6 +82,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Plain-English Topics (`warning_sign.dart`):** Five key early warning signs (*New Cracks*, *Leaning Trees/Poles*, *Muddy Water/New Springs*, *Sticking Doors & Windows*, *Rumbling Sounds*) with severity badges.
 - **Topic Cards & Detail Pages (`WarningSignsScreen` → `WarningSignDetailScreen`):** Accessible from the Learn screen; tapping any card opens a detailed page covering what it means, what to look for, and what to do immediately.
+
+### Types of Landslides (Prompt 11)
+
+- **Visual Types Model (`landslide_type.dart`):** Covers Falls, Topples, Slides, Spreads, and Flows with speed badges, icons, explanations of how they happen, and safety advice.
+- **Interactive Guide (`LandslideTypesScreen`):** Accessible from the Learn screen; tapping any type opens a detail sheet with movement mechanics and safety tips.
 
 ---
 
