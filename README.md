@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 7 — Landslide Glossary)  
+> **Latest Release:** `v1.0.0` (Prompt 8 — Term Details)  
 > **Status:** In Progress
 
 ---
@@ -67,6 +67,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Glossary Model (`glossary_term.dart`):** Curated geological and emergency terms (Debris Flow, Tension Crack, Soil Saturation, Rockfall, Retaining Wall, Evacuation Zone) with simple meanings, detailed explanations, and safety tips.
 - **Searchable Glossary (`GlossaryScreen`):** Accessible from the Learn screen with live search and a bottom-sheet detail view when any term is tapped.
+
+### Term Details (Prompt 8)
+
+- **Detailed Term Page (`TermDetailScreen`):** Dedicated screen showing each term's definition, simple explanation, real-life educational example, and safety tip.
+- **Back & Save Buttons:** Working AppBar back navigation and persistent bookmarking via `PreferencesService` (`getSavedTerms` / `toggleSavedTerm`) with snackbar confirmation.
 
 ---
 

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_constants.dart';
 import '../models/glossary_term.dart';
 import '../widgets/safety_status_card.dart';
+import 'term_detail_screen.dart';
 
 class GlossaryScreen extends StatefulWidget {
   const GlossaryScreen({super.key});
@@ -15,88 +16,10 @@ class _GlossaryScreenState extends State<GlossaryScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _query = '';
 
-  void _showTermDetail(BuildContext context, GlossaryTerm item) {
-    final theme = Theme.of(context);
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (context) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppConstants.spaceLg,
-            0,
-            AppConstants.spaceLg,
-            AppConstants.spaceLg,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      item.term,
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                  Chip(
-                    label: Text(item.category),
-                    backgroundColor: item.color.withValues(alpha: 0.12),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppConstants.spaceSm),
-              Text(
-                item.shortMeaning,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: item.color,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: AppConstants.spaceMd),
-              Text(
-                item.detailedExplanation,
-                style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
-              ),
-              const SizedBox(height: AppConstants.spaceMd),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(AppConstants.spaceMd),
-                decoration: BoxDecoration(
-                  color: item.color.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.shield_outlined, color: item.color, size: 20),
-                    const SizedBox(width: AppConstants.spaceSm),
-                    Expanded(
-                      child: Text(
-                        item.safetyTip,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: AppConstants.spaceMd),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Close'),
-                ),
-              ),
-            ],
-          ),
-        ),
+  void _openTermDetail(BuildContext context, GlossaryTerm item) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TermDetailScreen(term: item),
       ),
     );
   }
@@ -172,7 +95,7 @@ class _GlossaryScreenState extends State<GlossaryScreen> {
                       icon: Icons.menu_book_outlined,
                       accentColor: item.color,
                       badgeText: item.category.toUpperCase(),
-                      onTap: () => _showTermDetail(context, item),
+                      onTap: () => _openTermDetail(context, item),
                     ),
                     const SizedBox(height: AppConstants.spaceSm),
                   ],
