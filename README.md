@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 16 — Real-Life Examples)  
+> **Latest Release:** `v1.0.0` (Prompt 17 — Emergency Quick Reference)  
 > **Status:** In Progress
 
 ---
@@ -108,6 +108,10 @@ It is built with a clean modular folder structure, a professional disaster-safet
 ### Real-Life Examples (Prompt 16)
 
 - **Everyday Scenarios (`real_life_example.dart` & `RealLifeExamplesScreen`):** Practical examples linking landslide concepts (Tension Crack, Debris Flow, Warning Sign, Retaining Wall, Rockfall) to everyday situations, accessible from both `LearnScreen` and `TermDetailScreen`.
+
+### Emergency Quick Reference (Prompt 17)
+
+- **One-Tap Offline Guide (`EmergencyQuickRefScreen`):** High-contrast emergency card reachable in one tap from the Home screen, featuring emergency helplines (**112**, **1070**, **108**), key warning signs, and immediate 3-step safety actions.
 
 ---
 

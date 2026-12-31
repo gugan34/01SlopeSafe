@@ -4,6 +4,7 @@ import '../core/app_constants.dart';
 import '../core/responsive.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
+import 'emergency_quick_ref_screen.dart';
 import 'search_screen.dart';
 
 class _HazardCategory {
@@ -204,7 +205,11 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
-                  onPressed: () => widget.onNavigate(2),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const EmergencyQuickRefScreen(),
+                    ),
+                  ),
                   style: FilledButton.styleFrom(
                     backgroundColor: SafetyColors.riskCritical,
                     foregroundColor: Colors.white,
@@ -218,7 +223,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   icon: const Icon(Icons.sos_rounded),
                   label: const Text(
-                    'Emergency Quick Access — View Active Alerts',
+                    'Emergency Quick Access — Call 112 & Safety Steps',
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
