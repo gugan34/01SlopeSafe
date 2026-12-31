@@ -58,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
       title: 'Heavy Rain',
       icon: Icons.water_drop_rounded,
       color: SafetyColors.primarySlate,
-      targetTab: 2,
+      targetTab: 1,
     ),
     _HazardCategory(
       title: 'Ground Cracks',
@@ -70,13 +70,13 @@ class _HomeScreenState extends State<HomeScreen> {
       title: 'Steep Terrain',
       icon: Icons.terrain_rounded,
       color: SafetyColors.riskHigh,
-      targetTab: 2,
+      targetTab: 1,
     ),
     _HazardCategory(
       title: 'Rockfall',
       icon: Icons.warning_amber_rounded,
       color: SafetyColors.riskCritical,
-      targetTab: 2,
+      targetTab: 1,
     ),
   ];
 
@@ -87,7 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
       icon: Icons.checklist_rounded,
       accentColor: SafetyColors.riskSafe,
       badgeText: 'READY',
-      targetTab: 1,
+      targetTab: 2,
     ),
     _LearningShortcut(
       title: 'Slope Risk Alerts',
@@ -95,14 +95,14 @@ class _HomeScreenState extends State<HomeScreen> {
       icon: Icons.notifications_active_rounded,
       accentColor: SafetyColors.riskCaution,
       badgeText: 'WATCH',
-      targetTab: 2,
+      targetTab: 1,
     ),
     _LearningShortcut(
       title: 'Preparedness Guide',
       subtitle: 'Step-by-step plans before, during, and after a landslide.',
       icon: Icons.menu_book_rounded,
       accentColor: SafetyColors.primarySlate,
-      targetTab: 3,
+      targetTab: 1,
     ),
   ];
 

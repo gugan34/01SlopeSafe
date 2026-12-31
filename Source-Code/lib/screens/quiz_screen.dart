@@ -294,45 +294,4 @@ class _QuizScreenState extends State<QuizScreen> {
       ),
     );
   }
-
-  Widget _buildSummary(ThemeData theme) {
-    final total = _questions.length;
-    final percent = ((_score / total) * 100).round();
-    final passed = percent >= 60;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        const SizedBox(height: AppConstants.spaceLg),
-        Icon(
-          passed ? Icons.emoji_events_rounded : Icons.refresh_rounded,
-          size: 72,
-          color: passed ? SafetyColors.riskSafe : SafetyColors.riskCaution,
-        ),
-        const SizedBox(height: AppConstants.spaceMd),
-        Text(
-          passed ? 'Great Job!' : 'Keep Practicing!',
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: AppConstants.spaceSm),
-        Text(
-          'You scored $_score out of $total ($percent%)',
-          style: theme.textTheme.titleMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: AppConstants.spaceXl),
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton.icon(
-            onPressed: _restartQuiz,
-            icon: const Icon(Icons.replay_rounded),
-            label: const Text('Retake Quiz'),
-          ),
-        ),
-      ],
-    );
-  }
 }
