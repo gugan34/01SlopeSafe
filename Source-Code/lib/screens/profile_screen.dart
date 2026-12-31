@@ -242,6 +242,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
                 ),
+                const SizedBox(height: AppConstants.spaceLg),
+                Text(
+                  'SlopeSafe v${AppConstants.appVersion} is an educational preparedness app. It does not replace official emergency alerts — always call 112 in an emergency.',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    height: 1.4,
+                  ),
+                ),
               ],
             ),
           ),

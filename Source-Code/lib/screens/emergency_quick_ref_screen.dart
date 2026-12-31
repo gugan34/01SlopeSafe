@@ -138,6 +138,35 @@ class EmergencyQuickRefScreen extends StatelessWidget {
                   icon: Icons.electrical_services_rounded,
                   accentColor: SafetyColors.primarySlate,
                 ),
+                const SizedBox(height: AppConstants.spaceLg),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(AppConstants.spaceMd),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.info_outline_rounded,
+                        size: 20,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: AppConstants.spaceSm),
+                      Expanded(
+                        child: Text(
+                          'Disclaimer: SlopeSafe is an educational preparedness tool and does not replace official warnings or emergency services. In a real emergency, always call 112 and follow local authority instructions.',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
