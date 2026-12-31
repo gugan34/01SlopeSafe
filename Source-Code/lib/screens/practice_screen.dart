@@ -1,0 +1,50 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../core/app_constants.dart';
+import '../theme/app_theme.dart';
+import '../widgets/safety_status_card.dart';
+
+class PracticeScreen extends StatelessWidget {
+  const PracticeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListView(
+      children: [
+        ResponsiveContent(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Practice',
+                style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              Text(
+                'Test your readiness with quick inspections and safety drills.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceMd),
+              const SafetyStatusCard(
+                title: 'Slope Inspection Checklist',
+                subtitle: 'Practice checking drainage, retaining walls, and terrain.',
+                icon: Icons.checklist_rounded,
+                accentColor: SafetyColors.riskSafe,
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              const SafetyStatusCard(
+                title: 'Emergency Response Quiz',
+                subtitle: 'Check how fast you can identify high-risk warning signs.',
+                icon: Icons.quiz_outlined,
+                accentColor: SafetyColors.primarySlate,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

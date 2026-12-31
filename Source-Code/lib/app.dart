@@ -2,10 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/app_constants.dart';
 import 'core/responsive.dart';
-import 'screens/alerts_screen.dart';
-import 'screens/checklist_screen.dart';
-import 'screens/guide_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/learn_screen.dart';
+import 'screens/practice_screen.dart';
+import 'screens/profile_screen.dart';
+import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -44,19 +45,24 @@ class _MainShellState extends State<MainShell> {
       label: 'Home',
     ),
     NavigationDestination(
-      icon: Icon(Icons.checklist_outlined),
-      selectedIcon: Icon(Icons.checklist_rounded),
-      label: 'Checklist',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.warning_amber_outlined),
-      selectedIcon: Icon(Icons.warning_amber_rounded),
-      label: 'Alerts',
-    ),
-    NavigationDestination(
       icon: Icon(Icons.menu_book_outlined),
       selectedIcon: Icon(Icons.menu_book_rounded),
-      label: 'Guide',
+      label: 'Learn',
+    ),
+    NavigationDestination(
+      icon: Icon(Icons.quiz_outlined),
+      selectedIcon: Icon(Icons.quiz_rounded),
+      label: 'Practice',
+    ),
+    NavigationDestination(
+      icon: Icon(Icons.bookmark_border_rounded),
+      selectedIcon: Icon(Icons.bookmark_rounded),
+      label: 'Saved',
+    ),
+    NavigationDestination(
+      icon: Icon(Icons.person_outline_rounded),
+      selectedIcon: Icon(Icons.person_rounded),
+      label: 'Profile',
     ),
   ];
 
@@ -64,14 +70,16 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     final screens = <Widget>[
       HomeScreen(onNavigate: (index) => setState(() => _selectedIndex = index)),
-      const ChecklistScreen(),
-      const AlertsScreen(),
-      const GuideScreen(),
+      const LearnScreen(),
+      const PracticeScreen(),
+      const SavedScreen(),
+      const ProfileScreen(),
     ];
 
     return LayoutBuilder(
       builder: (context, constraints) {
         final isTablet = Responsive.isTabletOrLarger(context);
+        // IndexedStack preserves each tab's widget state across switches.
         final body = IndexedStack(index: _selectedIndex, children: screens);
 
         return Scaffold(
@@ -104,19 +112,24 @@ class _MainShellState extends State<MainShell> {
                           label: Text('Home'),
                         ),
                         NavigationRailDestination(
-                          icon: Icon(Icons.checklist_outlined),
-                          selectedIcon: Icon(Icons.checklist_rounded),
-                          label: Text('Checklist'),
-                        ),
-                        NavigationRailDestination(
-                          icon: Icon(Icons.warning_amber_outlined),
-                          selectedIcon: Icon(Icons.warning_amber_rounded),
-                          label: Text('Alerts'),
-                        ),
-                        NavigationRailDestination(
                           icon: Icon(Icons.menu_book_outlined),
                           selectedIcon: Icon(Icons.menu_book_rounded),
-                          label: Text('Guide'),
+                          label: Text('Learn'),
+                        ),
+                        NavigationRailDestination(
+                          icon: Icon(Icons.quiz_outlined),
+                          selectedIcon: Icon(Icons.quiz_rounded),
+                          label: Text('Practice'),
+                        ),
+                        NavigationRailDestination(
+                          icon: Icon(Icons.bookmark_border_rounded),
+                          selectedIcon: Icon(Icons.bookmark_rounded),
+                          label: Text('Saved'),
+                        ),
+                        NavigationRailDestination(
+                          icon: Icon(Icons.person_outline_rounded),
+                          selectedIcon: Icon(Icons.person_rounded),
+                          label: Text('Profile'),
                         ),
                       ],
                     ),

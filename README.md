@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 4 — Home Screen)  
+> **Latest Release:** `v1.0.0` (Prompt 5 — Bottom Navigation)  
 > **Status:** In Progress
 
 ---
@@ -52,6 +52,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 - **Welcome & Search:** Personalized welcome header with a live search bar that filters hazard categories and learning shortcuts.
 - **Emergency Quick Access:** High-visibility red quick-access button linked directly to the active Alerts screen.
 - **Hazard Categories & Learning Shortcuts:** Interactive chips (Heavy Rain, Ground Cracks, Steep Terrain, Rockfall) and responsive cards (Inspection Checklist, Slope Risk Alerts, Preparedness Guide) connected to their corresponding screens.
+
+### Bottom Navigation (Prompt 5)
+
+- **Five Main Sections:** **Home**, **Learn**, **Practice**, **Saved**, and **Profile** in both `NavigationBar` (phones) and `NavigationRail` (tablets).
+- **State Preservation:** Uses `IndexedStack` so switching tabs keeps each section's scroll position and state intact.
 
 ---
 
