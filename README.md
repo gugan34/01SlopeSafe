@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 3 — Onboarding Screen)  
+> **Latest Release:** `v1.0.0` (Prompt 4 — Home Screen)  
 > **Status:** In Progress
 
 ---
@@ -46,6 +46,12 @@ It is built with a clean modular folder structure, a professional disaster-safet
   2. **Recognize Warning Signs** — ground/wall cracks, leaning trees, muddy runoff, and rumbling.
   3. **Prepare & Respond Safely** — emergency kit, evacuation routes, and moving to high ground.
 - **Navigation & Persistence:** Animated dot indicators with working **Skip**, **Next**, and **Get Started** buttons that persist completion via `PreferencesService` and navigate to Home.
+
+### Home Screen (Prompt 4)
+
+- **Welcome & Search:** Personalized welcome header with a live search bar that filters hazard categories and learning shortcuts.
+- **Emergency Quick Access:** High-visibility red quick-access button linked directly to the active Alerts screen.
+- **Hazard Categories & Learning Shortcuts:** Interactive chips (Heavy Rain, Ground Cracks, Steep Terrain, Rockfall) and responsive cards (Inspection Checklist, Slope Risk Alerts, Preparedness Guide) connected to their corresponding screens.
 
 ---
 

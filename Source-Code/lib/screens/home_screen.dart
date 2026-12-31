@@ -5,41 +5,127 @@ import '../core/responsive.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
 
-class HomeScreen extends StatelessWidget {
+class _HazardCategory {
+  const _HazardCategory({
+    required this.title,
+    required this.icon,
+    required this.color,
+    required this.targetTab,
+  });
+
+  final String title;
+  final IconData icon;
+  final Color color;
+  final int targetTab;
+}
+
+class _LearningShortcut {
+  const _LearningShortcut({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.accentColor,
+    required this.targetTab,
+    this.badgeText,
+  });
+
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color accentColor;
+  final int targetTab;
+  final String? badgeText;
+}
+
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.onNavigate});
 
   final ValueChanged<int> onNavigate;
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+
+  static const _hazards = [
+    _HazardCategory(
+      title: 'Heavy Rain',
+      icon: Icons.water_drop_rounded,
+      color: SafetyColors.primarySlate,
+      targetTab: 2,
+    ),
+    _HazardCategory(
+      title: 'Ground Cracks',
+      icon: Icons.report_problem_rounded,
+      color: SafetyColors.riskCaution,
+      targetTab: 1,
+    ),
+    _HazardCategory(
+      title: 'Steep Terrain',
+      icon: Icons.terrain_rounded,
+      color: SafetyColors.riskHigh,
+      targetTab: 2,
+    ),
+    _HazardCategory(
+      title: 'Rockfall',
+      icon: Icons.warning_amber_rounded,
+      color: SafetyColors.riskCritical,
+      targetTab: 2,
+    ),
+  ];
+
+  static const _shortcuts = [
+    _LearningShortcut(
+      title: 'Inspection Checklist',
+      subtitle: 'Check drainage channels, retaining walls, and slope cracks.',
+      icon: Icons.checklist_rounded,
+      accentColor: SafetyColors.riskSafe,
+      badgeText: 'READY',
+      targetTab: 1,
+    ),
+    _LearningShortcut(
+      title: 'Slope Risk Alerts',
+      subtitle: 'View current terrain advisories and warning levels.',
+      icon: Icons.notifications_active_rounded,
+      accentColor: SafetyColors.riskCaution,
+      badgeText: 'WATCH',
+      targetTab: 2,
+    ),
+    _LearningShortcut(
+      title: 'Preparedness Guide',
+      subtitle: 'Step-by-step plans before, during, and after a landslide.',
+      icon: Icons.menu_book_rounded,
+      accentColor: SafetyColors.primarySlate,
+      targetTab: 3,
+    ),
+  ];
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isWide = Responsive.isTabletOrLarger(context);
+    final q = _query.trim().toLowerCase();
 
-    final cards = [
-      SafetyStatusCard(
-        title: 'Slope Risk Monitor',
-        subtitle: 'Review active terrain advisories and local landslide warnings.',
-        icon: Icons.warning_amber_rounded,
-        accentColor: SafetyColors.riskCaution,
-        badgeText: 'WATCH',
-        onTap: () => onNavigate(2),
-      ),
-      SafetyStatusCard(
-        title: 'Safety Checklist',
-        subtitle: 'Inspect drainage, retaining walls, and slope cracks regularly.',
-        icon: Icons.checklist_rounded,
-        accentColor: SafetyColors.riskSafe,
-        badgeText: 'READY',
-        onTap: () => onNavigate(1),
-      ),
-      SafetyStatusCard(
-        title: 'Evacuation Guide',
-        subtitle: 'Step-by-step response plans for heavy rainfall and ground shifts.',
-        icon: Icons.menu_book_rounded,
-        accentColor: SafetyColors.primarySlate,
-        onTap: () => onNavigate(3),
-      ),
-    ];
+    final filteredHazards = q.isEmpty
+        ? _hazards
+        : _hazards.where((h) => h.title.toLowerCase().contains(q)).toList();
+
+    final filteredShortcuts = q.isEmpty
+        ? _shortcuts
+        : _shortcuts
+            .where((s) =>
+                s.title.toLowerCase().contains(q) ||
+                s.subtitle.toLowerCase().contains(q))
+            .toList();
 
     return ListView(
       children: [
@@ -47,53 +133,118 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Hero banner
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(AppConstants.spaceLg),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [SafetyColors.primarySlate, Color(0xFF28556B)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(20),
+              // Welcome header
+              Text(
+                'Welcome to ${AppConstants.appName}',
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.terrain_rounded, color: Colors.white, size: 28),
-                        const SizedBox(width: AppConstants.spaceSm),
-                        Text(
-                          AppConstants.appName,
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
+              ),
+              const SizedBox(height: AppConstants.spaceXs),
+              Text(
+                'Stay informed, inspect early, and stay safe on every slope.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceMd),
+
+              // Search bar
+              TextField(
+                controller: _searchController,
+                onChanged: (value) => setState(() => _query = value),
+                decoration: InputDecoration(
+                  hintText: 'Search hazards, checklists, or guides...',
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: _query.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear_rounded),
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() => _query = '');
+                          },
+                        )
+                      : null,
+                  filled: true,
+                  fillColor: theme.colorScheme.surface,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: Colors.grey.shade300),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceMd),
+
+              // Emergency quick-access button
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: () => widget.onNavigate(2),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: SafetyColors.riskCritical,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 14,
+                      horizontal: AppConstants.spaceMd,
                     ),
-                    const SizedBox(height: AppConstants.spaceSm),
-                    Text(
-                      AppConstants.appTagline,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: Colors.white.withValues(alpha: 0.9),
-                      ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                  ],
+                  ),
+                  icon: const Icon(Icons.sos_rounded),
+                  label: const Text(
+                    'Emergency Quick Access — View Active Alerts',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
                 ),
               ),
               const SizedBox(height: AppConstants.spaceLg),
+
+              // Hazard categories
               Text(
-                'Quick Actions',
+                'Hazard Categories',
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: AppConstants.spaceSm),
-              if (isWide)
+              if (filteredHazards.isEmpty)
+                Text(
+                  'No matching hazard categories.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                )
+              else
+                Wrap(
+                  spacing: AppConstants.spaceSm,
+                  runSpacing: AppConstants.spaceSm,
+                  children: filteredHazards.map((hazard) {
+                    return ActionChip(
+                      avatar: Icon(hazard.icon, color: hazard.color, size: 18),
+                      label: Text(hazard.title),
+                      onPressed: () => widget.onNavigate(hazard.targetTab),
+                    );
+                  }).toList(),
+                ),
+              const SizedBox(height: AppConstants.spaceLg),
+
+              // Learning shortcuts
+              Text(
+                'Learning Shortcuts',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              if (filteredShortcuts.isEmpty)
+                Text(
+                  'No matching learning shortcuts.',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                )
+              else if (isWide)
                 GridView.count(
                   crossAxisCount: 2,
                   shrinkWrap: true,
@@ -101,13 +252,29 @@ class HomeScreen extends StatelessWidget {
                   mainAxisSpacing: AppConstants.spaceSm,
                   crossAxisSpacing: AppConstants.spaceSm,
                   childAspectRatio: 2.6,
-                  children: cards,
+                  children: filteredShortcuts
+                      .map((s) => SafetyStatusCard(
+                            title: s.title,
+                            subtitle: s.subtitle,
+                            icon: s.icon,
+                            accentColor: s.accentColor,
+                            badgeText: s.badgeText,
+                            onTap: () => widget.onNavigate(s.targetTab),
+                          ))
+                      .toList(),
                 )
               else
                 Column(
                   children: [
-                    for (final card in cards) ...[
-                      card,
+                    for (final s in filteredShortcuts) ...[
+                      SafetyStatusCard(
+                        title: s.title,
+                        subtitle: s.subtitle,
+                        icon: s.icon,
+                        accentColor: s.accentColor,
+                        badgeText: s.badgeText,
+                        onTap: () => widget.onNavigate(s.targetTab),
+                      ),
                       const SizedBox(height: AppConstants.spaceSm),
                     ],
                   ],
