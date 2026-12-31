@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 2 — Splash Screen)  
+> **Latest Release:** `v1.0.0` (Prompt 3 — Onboarding Screen)  
 > **Status:** In Progress
 
 ---
@@ -38,6 +38,14 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Splash Screen (`SplashScreen`):** Gradient disaster-safety background with the SlopeSafe logo badge, app name, tagline (`"Stay alert. Stay safe on every slope."`), fade/scale entrance animation, and amber loading indicator.
 - **Persistent Launch Routing (`PreferencesService`):** Uses `shared_preferences` to route first-time users to `OnboardingScreen` and returning users directly to `MainShell` (Home).
+
+### Onboarding Screen (Prompt 3)
+
+- **Three Guided Pages (`OnboardingScreen`):**
+  1. **Landslide Awareness** — heavy rain, steep terrain, and soil saturation basics.
+  2. **Recognize Warning Signs** — ground/wall cracks, leaning trees, muddy runoff, and rumbling.
+  3. **Prepare & Respond Safely** — emergency kit, evacuation routes, and moving to high ground.
+- **Navigation & Persistence:** Animated dot indicators with working **Skip**, **Next**, and **Get Started** buttons that persist completion via `PreferencesService` and navigate to Home.
 
 ---
 
