@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 22 — Bookmark System)  
+> **Latest Release:** `v1.0.0` (Prompt 23 — Learning Progress)  
 > **Status:** In Progress
 
 ---
@@ -136,6 +136,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Persistent Bookmarks (`PreferencesService`):** Save and remove both glossary **Terms** (`toggleSavedTerm`) and landslide **Guides** (`toggleSavedGuide`) using `shared_preferences`.
 - **Grouped Saved Section (`SavedScreen`):** Displays saved items grouped by type (**Saved Terms**, **Saved Guides**) with pull-to-refresh, quick remove buttons, and direct navigation.
+
+### Learning Progress (Prompt 23)
+
+- **Automatic Tracking (`PreferencesService`):** Automatically marks landslide categories as completed when viewed and records quiz percentage scores upon completion.
+- **Progress Dashboard (`ProgressDashboardScreen`):** Displays overall progress bar, completed topics count, best quiz score, and recent attempt chips. Accessible from the **Profile** tab.
 
 ---
 

@@ -28,6 +28,7 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
 
   Future<void> _loadSavedState() async {
     final saved = await PreferencesService.getSavedGuides();
+    await PreferencesService.markTopicCompleted(widget.category.id);
     if (!mounted) return;
     setState(() => _isSaved = saved.contains(widget.category.id));
   }

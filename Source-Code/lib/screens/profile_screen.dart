@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_constants.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
+import 'progress_dashboard_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -33,6 +34,19 @@ class ProfileScreen extends StatelessWidget {
                 subtitle: 'Version ${AppConstants.appVersion} • ${AppConstants.appTagline}',
                 icon: Icons.person_outline_rounded,
                 accentColor: SafetyColors.primarySlate,
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'Learning Progress',
+                subtitle: 'View completed topics, quiz scores, and overall progress.',
+                icon: Icons.trending_up_rounded,
+                accentColor: SafetyColors.riskSafe,
+                badgeText: 'STATS',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ProgressDashboardScreen(),
+                  ),
+                ),
               ),
             ],
           ),

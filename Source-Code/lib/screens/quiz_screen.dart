@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_constants.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
+import '../services/preferences_service.dart';
 import 'quiz_results_screen.dart';
 
 class _QuizQuestion {
@@ -125,6 +126,8 @@ class _QuizScreenState extends State<QuizScreen> {
         _submitted = false;
       });
     } else {
+      final percent = ((_score / _questions.length) * 100).round();
+      PreferencesService.recordQuizScore(percent);
       Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => QuizResultsScreen(
