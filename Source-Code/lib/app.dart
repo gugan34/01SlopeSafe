@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/app_constants.dart';
 import 'core/responsive.dart';
+import 'providers/app_settings.dart';
 import 'screens/home_screen.dart';
 import 'screens/learn_screen.dart';
 import 'screens/practice_screen.dart';
@@ -10,20 +11,43 @@ import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
-class SlopeSafeApp extends StatelessWidget {
+class SlopeSafeApp extends StatefulWidget {
   const SlopeSafeApp({super.key});
 
   @override
+  State<SlopeSafeApp> createState() => _SlopeSafeAppState();
+}
+
+class _SlopeSafeAppState extends State<SlopeSafeApp> {
+  @override
+  void initState() {
+    super.initState();
+    AppSettings.instance.load();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: AppConstants.appName,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      home: SplashScreen(
-        homeBuilder: (_) => const MainShell(),
-      ),
+    final settings = AppSettings.instance;
+    return ListenableBuilder(
+      listenable: settings,
+      builder: (context, _) {
+        return MaterialApp(
+          title: AppConstants.appName,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: settings.themeMode,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(settings.textScale),
+            ),
+            child: child ?? const SizedBox.shrink(),
+          ),
+          home: SplashScreen(
+            homeBuilder: (_) => const MainShell(),
+          ),
+        );
+      },
     );
   }
 }

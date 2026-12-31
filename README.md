@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 26 — Profile Screen)  
+> **Latest Release:** `v1.0.0` (Prompt 27 — Settings Screen)  
 > **Status:** In Progress
 
 ---
@@ -154,6 +154,10 @@ It is built with a clean modular folder structure, a professional disaster-safet
 ### Profile Screen (Prompt 26)
 
 - **Learner Profile (`ProfileScreen`):** Displays avatar, editable name and location/area (persisted via `PreferencesService`), live learning statistics (completed topics, quiz performance, saved bookmarks), and quick links to **Learning Progress** and **Daily Reminder**.
+
+### Settings Screen (Prompt 27)
+
+- **Live Preferences (`AppSettings` & `SettingsScreen`):** Switch between **Light**, **Dark**, and **System** themes, adjust **Text Size** (`Small`, `Normal`, `Large`), and manage **Daily Safety Tip** notification preferences & reminder time. All settings persist via `shared_preferences`.
 
 ---
 

@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
 import 'daily_reminder_screen.dart';
 import 'progress_dashboard_screen.dart';
+import 'settings_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -226,6 +227,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (_) => const DailyReminderScreen(),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppConstants.spaceSm),
+                SafetyStatusCard(
+                  title: 'Settings',
+                  subtitle: 'Theme mode, text size, and notification preferences.',
+                  icon: Icons.settings_outlined,
+                  accentColor: SafetyColors.primarySlate,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SettingsScreen(),
                     ),
                   ),
                 ),
