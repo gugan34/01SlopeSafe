@@ -4,6 +4,7 @@ import '../core/app_constants.dart';
 import '../core/responsive.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
+import 'search_screen.dart';
 
 class _HazardCategory {
   const _HazardCategory({
@@ -153,16 +154,40 @@ class _HomeScreenState extends State<HomeScreen> {
               TextField(
                 controller: _searchController,
                 onChanged: (value) => setState(() => _query = value),
+                onSubmitted: (value) {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => SearchScreen(initialQuery: value),
+                    ),
+                  );
+                },
                 decoration: InputDecoration(
                   hintText: 'Search hazards, checklists, or guides...',
                   prefixIcon: const Icon(Icons.search_rounded),
                   suffixIcon: _query.isNotEmpty
-                      ? IconButton(
-                          icon: const Icon(Icons.clear_rounded),
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() => _query = '');
-                          },
+                      ? Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.arrow_forward_rounded),
+                              tooltip: 'Search all',
+                              onPressed: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) =>
+                                        SearchScreen(initialQuery: _query),
+                                  ),
+                                );
+                              },
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.clear_rounded),
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() => _query = '');
+                              },
+                            ),
+                          ],
                         )
                       : null,
                   filled: true,

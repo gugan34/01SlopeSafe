@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 8 — Term Details)  
+> **Latest Release:** `v1.0.0` (Prompt 9 — Search Function)  
 > **Status:** In Progress
 
 ---
@@ -72,6 +72,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Detailed Term Page (`TermDetailScreen`):** Dedicated screen showing each term's definition, simple explanation, real-life educational example, and safety tip.
 - **Back & Save Buttons:** Working AppBar back navigation and persistent bookmarking via `PreferencesService` (`getSavedTerms` / `toggleSavedTerm`) with snackbar confirmation.
+
+### Search Function (Prompt 9)
+
+- **Unified Search (`SearchScreen`):** Searches across glossary terms, landslide guides, and category topics by name or keyword with result badges (`TERM`, `GUIDE`, `TOPIC`) and a clear count.
+- **No-Results State:** Shows a friendly empty state with suggested keywords when no matches are found. Accessible directly from the Home screen search bar.
 
 ---
 
