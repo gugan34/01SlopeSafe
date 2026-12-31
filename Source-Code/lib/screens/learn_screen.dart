@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_constants.dart';
 import '../core/responsive.dart';
 import '../models/landslide_category.dart';
+import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
 import 'category_detail_screen.dart';
+import 'glossary_screen.dart';
 
 class LearnScreen extends StatelessWidget {
   const LearnScreen({super.key});
@@ -71,6 +73,26 @@ class LearnScreen extends StatelessWidget {
                     ],
                   ],
                 ),
+              const SizedBox(height: AppConstants.spaceLg),
+              Text(
+                'Reference',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'Landslide Glossary',
+                subtitle: 'Look up key emergency and geological terms.',
+                icon: Icons.auto_stories_outlined,
+                accentColor: SafetyColors.primarySlate,
+                badgeText: 'TERMS',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const GlossaryScreen(),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
