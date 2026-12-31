@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 abstract final class PreferencesService {
   static const String _onboardingKey = 'has_completed_onboarding';
   static const String _savedTermsKey = 'saved_glossary_terms';
+  static const String _savedGuidesKey = 'saved_landslide_guides';
 
   static Future<bool> hasCompletedOnboarding() async {
     final prefs = await SharedPreferences.getInstance();
@@ -30,6 +31,24 @@ abstract final class PreferencesService {
       current.remove(term);
     }
     await prefs.setStringList(_savedTermsKey, current.toList());
+    return isNowSaved;
+  }
+
+  static Future<Set<String>> getSavedGuides() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_savedGuidesKey) ?? const []).toSet();
+  }
+
+  static Future<bool> toggleSavedGuide(String guideId) async {
+    final prefs = await SharedPreferences.getInstance();
+    final current = (prefs.getStringList(_savedGuidesKey) ?? const []).toSet();
+    final isNowSaved = !current.contains(guideId);
+    if (isNowSaved) {
+      current.add(guideId);
+    } else {
+      current.remove(guideId);
+    }
+    await prefs.setStringList(_savedGuidesKey, current.toList());
     return isNowSaved;
   }
 }

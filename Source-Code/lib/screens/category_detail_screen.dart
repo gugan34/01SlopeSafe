@@ -2,9 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
 import '../models/landslide_category.dart';
+import '../services/preferences_service.dart';
 import '../widgets/safety_status_card.dart';
 
-class CategoryDetailScreen extends StatelessWidget {
+class CategoryDetailScreen extends StatefulWidget {
   const CategoryDetailScreen({
     super.key,
     required this.category,
@@ -13,8 +14,45 @@ class CategoryDetailScreen extends StatelessWidget {
   final LandslideCategory category;
 
   @override
+  State<CategoryDetailScreen> createState() => _CategoryDetailScreenState();
+}
+
+class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
+  bool _isSaved = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedState();
+  }
+
+  Future<void> _loadSavedState() async {
+    final saved = await PreferencesService.getSavedGuides();
+    if (!mounted) return;
+    setState(() => _isSaved = saved.contains(widget.category.id));
+  }
+
+  Future<void> _toggleSave() async {
+    final isNowSaved =
+        await PreferencesService.toggleSavedGuide(widget.category.id);
+    if (!mounted) return;
+    setState(() => _isSaved = isNowSaved);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          isNowSaved
+              ? 'Saved "${widget.category.title}" to bookmarks.'
+              : 'Removed "${widget.category.title}" from bookmarks.',
+        ),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final category = widget.category;
 
     return Scaffold(
       appBar: AppBar(
@@ -22,6 +60,16 @@ class CategoryDetailScreen extends StatelessWidget {
           category.title,
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
+        actions: [
+          IconButton(
+            icon: Icon(
+              _isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+              color: _isSaved ? category.accentColor : null,
+            ),
+            tooltip: _isSaved ? 'Remove bookmark' : 'Save guide',
+            onPressed: _toggleSave,
+          ),
+        ],
       ),
       body: ListView(
         children: [

@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 21 — Flashcards)  
+> **Latest Release:** `v1.0.0` (Prompt 22 — Bookmark System)  
 > **Status:** In Progress
 
 ---
@@ -131,6 +131,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 ### Flashcards (Prompt 21)
 
 - **Interactive Flashcards (`FlashcardsScreen`):** Study deck with landslide terms and safety questions on the front and meanings/answers on the back, featuring animated **Flip Card**, **Previous**, and **Next** controls. Accessible from the **Practice** tab.
+
+### Bookmark System (Prompt 22)
+
+- **Persistent Bookmarks (`PreferencesService`):** Save and remove both glossary **Terms** (`toggleSavedTerm`) and landslide **Guides** (`toggleSavedGuide`) using `shared_preferences`.
+- **Grouped Saved Section (`SavedScreen`):** Displays saved items grouped by type (**Saved Terms**, **Saved Guides**) with pull-to-refresh, quick remove buttons, and direct navigation.
 
 ---
 
