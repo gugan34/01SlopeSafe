@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 1 — Project Setup)  
+> **Latest Release:** `v1.0.0` (Prompt 2 — Splash Screen)  
 > **Status:** In Progress
 
 ---
@@ -33,6 +33,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
   - Phones (`< 600px`): bottom `NavigationBar` and single-column card layout.
   - Tablets & wide screens (`>= 600px`): side `NavigationRail`, centered constrained content, and multi-column action grid.
 - **Starter Screens:** `HomeScreen`, `ChecklistScreen`, `AlertsScreen`, and `GuideScreen`.
+
+### Splash Screen & First-Launch Navigation (Prompt 2)
+
+- **Splash Screen (`SplashScreen`):** Gradient disaster-safety background with the SlopeSafe logo badge, app name, tagline (`"Stay alert. Stay safe on every slope."`), fade/scale entrance animation, and amber loading indicator.
+- **Persistent Launch Routing (`PreferencesService`):** Uses `shared_preferences` to route first-time users to `OnboardingScreen` and returning users directly to `MainShell` (Home).
 
 ---
 
