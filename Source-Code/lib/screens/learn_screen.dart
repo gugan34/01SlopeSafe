@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
 import 'category_detail_screen.dart';
 import 'glossary_screen.dart';
+import 'warning_signs_screen.dart';
 
 class LearnScreen extends StatelessWidget {
   const LearnScreen({super.key});
@@ -90,6 +91,19 @@ class LearnScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const GlossaryScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'Early Warning Signs',
+                subtitle: 'Learn the warning clues in simple English.',
+                icon: Icons.warning_amber_rounded,
+                accentColor: SafetyColors.riskCaution,
+                badgeText: 'GUIDE',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const WarningSignsScreen(),
                   ),
                 ),
               ),

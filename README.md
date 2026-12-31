@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 9 — Search Function)  
+> **Latest Release:** `v1.0.0` (Prompt 10 — Warning Signs)  
 > **Status:** In Progress
 
 ---
@@ -77,6 +77,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Unified Search (`SearchScreen`):** Searches across glossary terms, landslide guides, and category topics by name or keyword with result badges (`TERM`, `GUIDE`, `TOPIC`) and a clear count.
 - **No-Results State:** Shows a friendly empty state with suggested keywords when no matches are found. Accessible directly from the Home screen search bar.
+
+### Warning Signs (Prompt 10)
+
+- **Plain-English Topics (`warning_sign.dart`):** Five key early warning signs (*New Cracks*, *Leaning Trees/Poles*, *Muddy Water/New Springs*, *Sticking Doors & Windows*, *Rumbling Sounds*) with severity badges.
+- **Topic Cards & Detail Pages (`WarningSignsScreen` → `WarningSignDetailScreen`):** Accessible from the Learn screen; tapping any card opens a detailed page covering what it means, what to look for, and what to do immediately.
 
 ---
 
