@@ -10,6 +10,8 @@ abstract final class PreferencesService {
   static const String _reminderEnabledKey = 'daily_reminder_enabled';
   static const String _reminderHourKey = 'daily_reminder_hour';
   static const String _reminderMinuteKey = 'daily_reminder_minute';
+  static const String _learnerNameKey = 'learner_name';
+  static const String _learnerLocationKey = 'learner_location';
 
   static Future<bool> hasCompletedOnboarding() async {
     final prefs = await SharedPreferences.getInstance();
@@ -106,5 +108,22 @@ abstract final class PreferencesService {
       prefs.getInt(_reminderHourKey) ?? 8,
       prefs.getInt(_reminderMinuteKey) ?? 30,
     );
+  }
+
+  static Future<(String, String)> getLearnerProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (
+      prefs.getString(_learnerNameKey) ?? 'SlopeSafe Learner',
+      prefs.getString(_learnerLocationKey) ?? 'Add your area',
+    );
+  }
+
+  static Future<void> saveLearnerProfile({
+    required String name,
+    required String location,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_learnerNameKey, name.trim());
+    await prefs.setString(_learnerLocationKey, location.trim());
   }
 }

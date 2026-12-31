@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 25 — Daily Reminder Notifications)  
+> **Latest Release:** `v1.0.0` (Prompt 26 — Profile Screen)  
 > **Status:** In Progress
 
 ---
@@ -150,6 +150,10 @@ It is built with a clean modular folder structure, a professional disaster-safet
 ### Daily Reminder Notifications (Prompt 25)
 
 - **Opt-In Reminder Settings (`DailyReminderScreen`):** Lets learners opt in with a polite permission dialog, handles denial gracefully, picks a preferred daily time (persisted via `shared_preferences`), and previews today's **Daily Safety Tip**. Accessible from the **Profile** tab.
+
+### Profile Screen (Prompt 26)
+
+- **Learner Profile (`ProfileScreen`):** Displays avatar, editable name and location/area (persisted via `PreferencesService`), live learning statistics (completed topics, quiz performance, saved bookmarks), and quick links to **Learning Progress** and **Daily Reminder**.
 
 ---
 
