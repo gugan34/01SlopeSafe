@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_constants.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
+import 'checklist_screen.dart';
 
 class PracticeScreen extends StatelessWidget {
   const PracticeScreen({super.key});
@@ -28,11 +29,16 @@ class PracticeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppConstants.spaceMd),
-              const SafetyStatusCard(
+              SafetyStatusCard(
                 title: 'Slope Inspection Checklist',
                 subtitle: 'Practice checking drainage, retaining walls, and terrain.',
                 icon: Icons.checklist_rounded,
                 accentColor: SafetyColors.riskSafe,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ChecklistScreen(),
+                  ),
+                ),
               ),
               const SizedBox(height: AppConstants.spaceSm),
               const SafetyStatusCard(

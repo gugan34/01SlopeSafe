@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 17 — Emergency Quick Reference)  
+> **Latest Release:** `v1.0.0` (Prompt 18 — Preparedness Checklist)  
 > **Status:** In Progress
 
 ---
@@ -112,6 +112,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 ### Emergency Quick Reference (Prompt 17)
 
 - **One-Tap Offline Guide (`EmergencyQuickRefScreen`):** High-contrast emergency card reachable in one tap from the Home screen, featuring emergency helplines (**112**, **1070**, **108**), key warning signs, and immediate 3-step safety actions.
+
+### Preparedness Checklist (Prompt 18)
+
+- **Interactive Checklist (`ChecklistScreen`):** Working checkboxes covering emergency kits, family communication plans, evacuation routes, safe meeting points, and important documents.
+- **Progress Tracking & Persistence:** Displays live completion percentage and count with a Reset option, saved locally via `shared_preferences`.
 
 ---
 
