@@ -5,6 +5,7 @@ import '../core/responsive.dart';
 import '../models/landslide_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
+import 'before_landslide_screen.dart';
 import 'category_detail_screen.dart';
 import 'causes_screen.dart';
 import 'glossary_screen.dart';
@@ -132,6 +133,19 @@ class LearnScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const CausesScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'Before a Landslide',
+                subtitle: 'Family plans, go-bag kits, evacuation routes, and alerts.',
+                icon: Icons.shield_outlined,
+                accentColor: SafetyColors.riskSafe,
+                badgeText: 'PREPARE',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const BeforeLandslideScreen(),
                   ),
                 ),
               ),

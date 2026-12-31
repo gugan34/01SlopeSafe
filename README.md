@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 12 — Causes & Risk Factors)  
+> **Latest Release:** `v1.0.0` (Prompt 13 — Before a Landslide)  
 > **Status:** In Progress
 
 ---
@@ -92,6 +92,10 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Risk Factors Model (`risk_factor.dart`):** Covers Heavy Rainfall, Earthquakes, Deforestation, Unsafe Construction, and Poor Drainage with clear explanations and risk-reduction advice.
 - **Interactive Causes Page (`CausesScreen`):** Accessible from the Learn screen; every topic card opens a readable detail sheet.
+
+### Before a Landslide (Prompt 13)
+
+- **Preparedness Guide (`BeforeLandslideScreen`):** Beginner-friendly guide covering Family Emergency Plan, Emergency Go-Bag Kit, Evacuation Routes, and Weather & Rainfall Warnings, accessible from the Learn screen.
 
 ---
 
