@@ -62,13 +62,15 @@ class LearnScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppConstants.spaceMd),
               if (isWide)
-                GridView.count(
-                  crossAxisCount: 2,
+                GridView(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: AppConstants.spaceSm,
+                    crossAxisSpacing: AppConstants.spaceSm,
+                    mainAxisExtent: 188,
+                  ),
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: AppConstants.spaceSm,
-                  crossAxisSpacing: AppConstants.spaceSm,
-                  childAspectRatio: 2.6,
                   children: cards,
                 )
               else
