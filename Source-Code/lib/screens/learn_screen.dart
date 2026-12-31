@@ -6,6 +6,7 @@ import '../models/landslide_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
 import 'category_detail_screen.dart';
+import 'causes_screen.dart';
 import 'glossary_screen.dart';
 import 'landslide_types_screen.dart';
 import 'warning_signs_screen.dart';
@@ -118,6 +119,19 @@ class LearnScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const LandslideTypesScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'Causes & Risk Factors',
+                subtitle: 'Understand heavy rain, earthquakes, deforestation, and construction.',
+                icon: Icons.construction_rounded,
+                accentColor: SafetyColors.riskCaution,
+                badgeText: 'RISK',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const CausesScreen(),
                   ),
                 ),
               ),

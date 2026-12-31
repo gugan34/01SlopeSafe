@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 11 — Types of Landslides)  
+> **Latest Release:** `v1.0.0` (Prompt 12 — Causes & Risk Factors)  
 > **Status:** In Progress
 
 ---
@@ -87,6 +87,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Visual Types Model (`landslide_type.dart`):** Covers Falls, Topples, Slides, Spreads, and Flows with speed badges, icons, explanations of how they happen, and safety advice.
 - **Interactive Guide (`LandslideTypesScreen`):** Accessible from the Learn screen; tapping any type opens a detail sheet with movement mechanics and safety tips.
+
+### Causes & Risk Factors (Prompt 12)
+
+- **Risk Factors Model (`risk_factor.dart`):** Covers Heavy Rainfall, Earthquakes, Deforestation, Unsafe Construction, and Poor Drainage with clear explanations and risk-reduction advice.
+- **Interactive Causes Page (`CausesScreen`):** Accessible from the Learn screen; every topic card opens a readable detail sheet.
 
 ---
 
