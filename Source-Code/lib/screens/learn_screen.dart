@@ -8,6 +8,7 @@ import '../widgets/safety_status_card.dart';
 import 'before_landslide_screen.dart';
 import 'category_detail_screen.dart';
 import 'causes_screen.dart';
+import 'during_landslide_screen.dart';
 import 'glossary_screen.dart';
 import 'landslide_types_screen.dart';
 import 'warning_signs_screen.dart';
@@ -146,6 +147,19 @@ class LearnScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const BeforeLandslideScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'During a Landslide',
+                subtitle: 'Step-by-step actions to stay safe when a slide starts.',
+                icon: Icons.directions_run_rounded,
+                accentColor: SafetyColors.riskCritical,
+                badgeText: 'ACT NOW',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const DuringLandslideScreen(),
                   ),
                 ),
               ),

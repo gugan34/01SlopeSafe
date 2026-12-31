@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 13 — Before a Landslide)  
+> **Latest Release:** `v1.0.0` (Prompt 14 — During a Landslide)  
 > **Status:** In Progress
 
 ---
@@ -96,6 +96,10 @@ It is built with a clean modular folder structure, a professional disaster-safet
 ### Before a Landslide (Prompt 13)
 
 - **Preparedness Guide (`BeforeLandslideScreen`):** Beginner-friendly guide covering Family Emergency Plan, Emergency Go-Bag Kit, Evacuation Routes, and Weather & Rainfall Warnings, accessible from the Learn screen.
+
+### During a Landslide (Prompt 14)
+
+- **Step-by-Step Response Guide (`DuringLandslideScreen`):** Interactive 4-step guide covering moving away from the slope, avoiding valleys & stream channels, protecting your head & body, and following official instructions, with Previous/Next navigation and direct step jumping.
 
 ---
 
