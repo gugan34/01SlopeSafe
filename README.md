@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 5 — Bottom Navigation)  
+> **Latest Release:** `v1.0.0` (Prompt 6 — Landslide Categories)  
 > **Status:** In Progress
 
 ---
@@ -57,6 +57,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Five Main Sections:** **Home**, **Learn**, **Practice**, **Saved**, and **Profile** in both `NavigationBar` (phones) and `NavigationRail` (tablets).
 - **State Preservation:** Uses `IndexedStack` so switching tabs keeps each section's scroll position and state intact.
+
+### Landslide Categories (Prompt 6)
+
+- **Five Categories (`landslide_category.dart`):** Landslide Basics, Warning Signs, Causes & Triggers, Preparedness, and Emergency Response.
+- **Interactive Navigation (`LearnScreen` → `CategoryDetailScreen`):** Clicking any category opens its dedicated detail screen with structured key safety points and responsive phone/tablet layouts.
 
 ---
 
