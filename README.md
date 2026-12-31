@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 20 — Quiz Results)  
+> **Latest Release:** `v1.0.0` (Prompt 21 — Flashcards)  
 > **Status:** In Progress
 
 ---
@@ -127,6 +127,10 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Results & Answer Review (`QuizResultsScreen`):** Displays overall score and percentage, each question's selected vs. correct answer, and full explanations.
 - **Working Actions:** Includes **Retry** (resets and restarts the quiz) and **Back to Practice** buttons.
+
+### Flashcards (Prompt 21)
+
+- **Interactive Flashcards (`FlashcardsScreen`):** Study deck with landslide terms and safety questions on the front and meanings/answers on the back, featuring animated **Flip Card**, **Previous**, and **Next** controls. Accessible from the **Practice** tab.
 
 ---
 

@@ -4,6 +4,7 @@ import '../core/app_constants.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
 import 'checklist_screen.dart';
+import 'flashcards_screen.dart';
 import 'quiz_screen.dart';
 
 class PracticeScreen extends StatelessWidget {
@@ -50,6 +51,18 @@ class PracticeScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const QuizScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'Safety Flashcards',
+                subtitle: 'Flip through key landslide terms and safety questions.',
+                icon: Icons.style_outlined,
+                accentColor: SafetyColors.accentAmber,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const FlashcardsScreen(),
                   ),
                 ),
               ),
