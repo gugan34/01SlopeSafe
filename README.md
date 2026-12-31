@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 14 — During a Landslide)  
+> **Latest Release:** `v1.0.0` (Prompt 15 — After a Landslide)  
 > **Status:** In Progress
 
 ---
@@ -100,6 +100,10 @@ It is built with a clean modular folder structure, a professional disaster-safet
 ### During a Landslide (Prompt 14)
 
 - **Step-by-Step Response Guide (`DuringLandslideScreen`):** Interactive 4-step guide covering moving away from the slope, avoiding valleys & stream channels, protecting your head & body, and following official instructions, with Previous/Next navigation and direct step jumping.
+
+### After a Landslide (Prompt 15)
+
+- **Recovery Safety Guide (`AfterLandslideScreen`):** Clickable topic cards with detail sheets covering staying away from the slide area, checking for injuries, avoiding damaged utilities, watching for secondary slides, and reporting to authorities.
 
 ---
 

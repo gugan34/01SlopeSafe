@@ -5,6 +5,7 @@ import '../core/responsive.dart';
 import '../models/landslide_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
+import 'after_landslide_screen.dart';
 import 'before_landslide_screen.dart';
 import 'category_detail_screen.dart';
 import 'causes_screen.dart';
@@ -160,6 +161,19 @@ class LearnScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const DuringLandslideScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'After a Landslide',
+                subtitle: 'Stay clear, check injuries, avoid utilities, and report hazards.',
+                icon: Icons.health_and_safety_outlined,
+                accentColor: SafetyColors.primarySlate,
+                badgeText: 'RECOVERY',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AfterLandslideScreen(),
                   ),
                 ),
               ),
