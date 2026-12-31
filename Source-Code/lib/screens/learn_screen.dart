@@ -12,6 +12,7 @@ import 'causes_screen.dart';
 import 'during_landslide_screen.dart';
 import 'glossary_screen.dart';
 import 'landslide_types_screen.dart';
+import 'real_life_examples_screen.dart';
 import 'warning_signs_screen.dart';
 
 class LearnScreen extends StatelessWidget {
@@ -174,6 +175,19 @@ class LearnScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const AfterLandslideScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'Real-Life Examples',
+                subtitle: 'Everyday situations showing landslide safety in action.',
+                icon: Icons.public_rounded,
+                accentColor: SafetyColors.accentAmber,
+                badgeText: 'STORIES',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const RealLifeExamplesScreen(),
                   ),
                 ),
               ),

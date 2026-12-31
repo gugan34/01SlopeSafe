@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 15 — After a Landslide)  
+> **Latest Release:** `v1.0.0` (Prompt 16 — Real-Life Examples)  
 > **Status:** In Progress
 
 ---
@@ -104,6 +104,10 @@ It is built with a clean modular folder structure, a professional disaster-safet
 ### After a Landslide (Prompt 15)
 
 - **Recovery Safety Guide (`AfterLandslideScreen`):** Clickable topic cards with detail sheets covering staying away from the slide area, checking for injuries, avoiding damaged utilities, watching for secondary slides, and reporting to authorities.
+
+### Real-Life Examples (Prompt 16)
+
+- **Everyday Scenarios (`real_life_example.dart` & `RealLifeExamplesScreen`):** Practical examples linking landslide concepts (Tension Crack, Debris Flow, Warning Sign, Retaining Wall, Rockfall) to everyday situations, accessible from both `LearnScreen` and `TermDetailScreen`.
 
 ---
 

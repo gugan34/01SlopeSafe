@@ -4,6 +4,7 @@ import '../core/app_constants.dart';
 import '../models/glossary_term.dart';
 import '../services/preferences_service.dart';
 import '../widgets/safety_status_card.dart';
+import 'real_life_examples_screen.dart';
 
 class TermDetailScreen extends StatefulWidget {
   const TermDetailScreen({super.key, required this.term});
@@ -127,6 +128,13 @@ class _TermDetailScreenState extends State<TermDetailScreen> {
                   subtitle: item.realLifeExample,
                   icon: Icons.public_rounded,
                   accentColor: theme.colorScheme.primary,
+                  badgeText: 'MORE',
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          RealLifeExamplesScreen(filterTag: item.term),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: AppConstants.spaceSm),
                 SafetyStatusCard(
