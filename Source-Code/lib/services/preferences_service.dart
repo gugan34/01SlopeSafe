@@ -7,6 +7,9 @@ abstract final class PreferencesService {
   static const String _savedGuidesKey = 'saved_landslide_guides';
   static const String _completedTopicsKey = 'completed_learning_topics';
   static const String _quizScoresKey = 'quiz_score_history';
+  static const String _reminderEnabledKey = 'daily_reminder_enabled';
+  static const String _reminderHourKey = 'daily_reminder_hour';
+  static const String _reminderMinuteKey = 'daily_reminder_minute';
 
   static Future<bool> hasCompletedOnboarding() async {
     final prefs = await SharedPreferences.getInstance();
@@ -79,5 +82,29 @@ abstract final class PreferencesService {
     final current = (prefs.getStringList(_quizScoresKey) ?? const []).toList();
     current.add('$percent');
     await prefs.setStringList(_quizScoresKey, current);
+  }
+
+  static Future<bool> isDailyReminderEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_reminderEnabledKey) ?? false;
+  }
+
+  static Future<void> setDailyReminder({
+    required bool enabled,
+    int? hour,
+    int? minute,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_reminderEnabledKey, enabled);
+    if (hour != null) await prefs.setInt(_reminderHourKey, hour);
+    if (minute != null) await prefs.setInt(_reminderMinuteKey, minute);
+  }
+
+  static Future<(int, int)> getDailyReminderTime() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (
+      prefs.getInt(_reminderHourKey) ?? 8,
+      prefs.getInt(_reminderMinuteKey) ?? 30,
+    );
   }
 }

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_constants.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
+import 'daily_reminder_screen.dart';
 import 'progress_dashboard_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -45,6 +46,19 @@ class ProfileScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const ProgressDashboardScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: 'Daily Reminder',
+                subtitle: 'Choose when to receive your Daily Safety Tip reminder.',
+                icon: Icons.notifications_outlined,
+                accentColor: SafetyColors.accentAmber,
+                badgeText: 'OPT-IN',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const DailyReminderScreen(),
                   ),
                 ),
               ),
