@@ -30,3 +30,6 @@ git_add_.
 [UP][UP][UP][LEFT][LEFT][RIGHT][BACKSPACE]3
 [UP][UP][DOWN][DOWN][DOWN][UP][UP][UP][DOWN]
 git_ad_[BACKSPACE]d_.
+[UP][UP][UP][LEFT][BACKSPACE]4
+[UP][UP][UP]
+git_add_.
