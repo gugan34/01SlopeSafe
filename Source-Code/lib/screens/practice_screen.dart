@@ -4,6 +4,7 @@ import '../core/app_constants.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
 import 'checklist_screen.dart';
+import 'quiz_screen.dart';
 
 class PracticeScreen extends StatelessWidget {
   const PracticeScreen({super.key});
@@ -41,11 +42,16 @@ class PracticeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppConstants.spaceSm),
-              const SafetyStatusCard(
+              SafetyStatusCard(
                 title: 'Emergency Response Quiz',
                 subtitle: 'Check how fast you can identify high-risk warning signs.',
                 icon: Icons.quiz_outlined,
                 accentColor: SafetyColors.primarySlate,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const QuizScreen(),
+                  ),
+                ),
               ),
             ],
           ),

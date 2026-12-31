@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 18 — Preparedness Checklist)  
+> **Latest Release:** `v1.0.0` (Prompt 19 — Practice Quiz)  
 > **Status:** In Progress
 
 ---
@@ -117,6 +117,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Interactive Checklist (`ChecklistScreen`):** Working checkboxes covering emergency kits, family communication plans, evacuation routes, safe meeting points, and important documents.
 - **Progress Tracking & Persistence:** Displays live completion percentage and count with a Reset option, saved locally via `shared_preferences`.
+
+### Practice Quiz (Prompt 19)
+
+- **Multiple-Choice Quiz (`QuizScreen`):** Covers landslide basics, warning signs, preparedness, safe response, and emergency calling (**112**).
+- **Answer Submission & Scoring:** Supports option selection, answer submission with immediate explanations, final score summary, and retake. Accessible from the **Practice** tab.
 
 ---
 
