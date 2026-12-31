@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 27 — Settings Screen)  
+> **Latest Release:** `v1.0.0` (Prompt 28 — Offline Database Integration)  
 > **Status:** In Progress
 
 ---
@@ -158,6 +158,10 @@ It is built with a clean modular folder structure, a professional disaster-safet
 ### Settings Screen (Prompt 27)
 
 - **Live Preferences (`AppSettings` & `SettingsScreen`):** Switch between **Light**, **Dark**, and **System** themes, adjust **Text Size** (`Small`, `Normal`, `Large`), and manage **Daily Safety Tip** notification preferences & reminder time. All settings persist via `shared_preferences`.
+
+### Offline Database Integration (Prompt 28)
+
+- **Offline-First Repository (`OfflineDatabaseService`):** Unified local data layer serving bundled learning content (categories, glossary, warning signs, landslide types, risk factors, real-life examples, daily tips) with zero internet requirement, and persisting profiles, bookmarks, progress, checklist, quiz history, and settings via `shared_preferences`.
 
 ---
 
