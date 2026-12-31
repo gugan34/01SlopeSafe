@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
 import '../core/responsive.dart';
+import '../models/daily_tip.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
 import 'emergency_quick_ref_screen.dart';
@@ -129,6 +130,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 s.subtitle.toLowerCase().contains(q))
             .toList();
 
+    final tip = getDailyTip();
+
     return ListView(
       children: [
         ResponsiveContent(
@@ -227,6 +230,23 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
+              ),
+              const SizedBox(height: AppConstants.spaceLg),
+
+              // Daily Safety Tip
+              Text(
+                'Daily Safety Tip',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: AppConstants.spaceSm),
+              SafetyStatusCard(
+                title: tip.title,
+                subtitle: tip.explanation,
+                icon: Icons.lightbulb_outline_rounded,
+                accentColor: tip.color,
+                badgeText: tip.tag,
               ),
               const SizedBox(height: AppConstants.spaceLg),
 

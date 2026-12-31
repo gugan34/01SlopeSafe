@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 23 — Learning Progress)  
+> **Latest Release:** `v1.0.0` (Prompt 24 — Daily Safety Tip)  
 > **Status:** In Progress
 
 ---
@@ -141,6 +141,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Automatic Tracking (`PreferencesService`):** Automatically marks landslide categories as completed when viewed and records quiz percentage scores upon completion.
 - **Progress Dashboard (`ProgressDashboardScreen`):** Displays overall progress bar, completed topics count, best quiz score, and recent attempt chips. Accessible from the **Profile** tab.
+
+### Daily Safety Tip (Prompt 24)
+
+- **Daily Rotation (`daily_tip.dart`):** Deterministically selects one safety tip per calendar day using day-of-year so content refreshes automatically each day.
+- **Home Screen Card:** Displayed prominently on `HomeScreen` with a short explanation and category badge.
 
 ---
 
