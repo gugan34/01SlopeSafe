@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_constants.dart';
 import '../theme/app_theme.dart';
 import '../widgets/safety_status_card.dart';
+import 'quiz_results_screen.dart';
 
 class _QuizQuestion {
   const _QuizQuestion({
@@ -95,14 +96,24 @@ class _QuizScreenState extends State<QuizScreen> {
   int? _selectedOption;
   bool _submitted = false;
   int _score = 0;
-  bool _finished = false;
+  final List<QuizResultItem> _resultItems = [];
 
   void _submitAnswer() {
     if (_selectedOption == null || _submitted) return;
-    final isCorrect = _selectedOption == _questions[_currentIndex].correctIndex;
+    final q = _questions[_currentIndex];
+    final isCorrect = _selectedOption == q.correctIndex;
     setState(() {
       _submitted = true;
       if (isCorrect) _score++;
+      _resultItems.add(
+        QuizResultItem(
+          question: q.question,
+          selectedAnswer: q.options[_selectedOption!],
+          correctAnswer: q.options[q.correctIndex],
+          explanation: q.explanation,
+          isCorrect: isCorrect,
+        ),
+      );
     });
   }
 
@@ -114,7 +125,15 @@ class _QuizScreenState extends State<QuizScreen> {
         _submitted = false;
       });
     } else {
-      setState(() => _finished = true);
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => QuizResultsScreen(
+            score: _score,
+            results: List<QuizResultItem>.from(_resultItems),
+            onRetry: _restartQuiz,
+          ),
+        ),
+      );
     }
   }
 
@@ -124,7 +143,7 @@ class _QuizScreenState extends State<QuizScreen> {
       _selectedOption = null;
       _submitted = false;
       _score = 0;
-      _finished = false;
+      _resultItems.clear();
     });
   }
 
@@ -142,9 +161,7 @@ class _QuizScreenState extends State<QuizScreen> {
       body: ListView(
         children: [
           ResponsiveContent(
-            child: _finished
-                ? _buildSummary(theme)
-                : _buildQuestion(theme),
+            child: _buildQuestion(theme),
           ),
         ],
       ),

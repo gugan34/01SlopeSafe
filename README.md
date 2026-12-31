@@ -1,7 +1,7 @@
 # SlopeSafe
 
 > **Platform:** Android & Web (Flutter)  
-> **Latest Release:** `v1.0.0` (Prompt 19 — Practice Quiz)  
+> **Latest Release:** `v1.0.0` (Prompt 20 — Quiz Results)  
 > **Status:** In Progress
 
 ---
@@ -122,6 +122,11 @@ It is built with a clean modular folder structure, a professional disaster-safet
 
 - **Multiple-Choice Quiz (`QuizScreen`):** Covers landslide basics, warning signs, preparedness, safe response, and emergency calling (**112**).
 - **Answer Submission & Scoring:** Supports option selection, answer submission with immediate explanations, final score summary, and retake. Accessible from the **Practice** tab.
+
+### Quiz Results (Prompt 20)
+
+- **Results & Answer Review (`QuizResultsScreen`):** Displays overall score and percentage, each question's selected vs. correct answer, and full explanations.
+- **Working Actions:** Includes **Retry** (resets and restarts the quiz) and **Back to Practice** buttons.
 
 ---
 
